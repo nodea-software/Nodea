@@ -53,7 +53,7 @@ module.exports = {
 		func: async (model, options) => {
 			try {
 				const modelName = model.constructor.getTableName();
-				const values = model.dataValues;
+				const values = { ...model.dataValues };
 				let idEntitySource = values.id;
 				let relationPath = "";
 
@@ -168,9 +168,9 @@ module.exports = {
 		func: async (model, options) => {
 			try {
 				const modelName = model.constructor.getTableName();
-				const values = model.dataValues;
+				const values = { ...model.dataValues };
 				let idEntitySource = values.id;
-				const oldValues = model._previousDataValues;
+				const oldValues = { ...model._previousDataValues };
 				let relationPath = "";
 
 				const acceptedModelTracking = Object.keys(trackingConfig);
@@ -279,7 +279,7 @@ module.exports = {
 		func: async (model, options) => {
 			try {
 				const modelName = model.constructor.getTableName();
-				const oldValues = model._previousDataValues;
+				const oldValues = { ...model._previousDataValues };
 				let relationPath = "";
 
 				const acceptedModelTracking = Object.keys(trackingConfig);
